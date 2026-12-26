@@ -1,6 +1,6 @@
-# machine_learning_practice
-![Downloads](https://img.shields.io/github/downloads/F1yreD/machine_learning_practice/total)
-![Visitors](https://visitor-badge.laobi.icu/badge?page_id=F1yreD.machine_learning_practice)
+# ml-classification-benchmark
+![Downloads](https://img.shields.io/github/downloads/F1yreD/ml-classification-benchmark/total)
+![Visitors](https://visitor-badge.laobi.icu/badge?page_id=F1yreD.ml-classification-benchmark)
 ### python practice 
 <img src="./thumb.jpeg" width="150"/>
 
