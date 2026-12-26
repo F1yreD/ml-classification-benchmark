@@ -12,5 +12,8 @@ __pycache__/
 checkpoints/
 logs/
 archive/
-day26/imdb_bpe_vocab
-day26/imdb_bpe_code
+25_lstm_text_generation_subword/imdb_bpe_vocab
+25_lstm_text_generation_subword/imdb_bpe_code
+.vscode/
+.ipynb_checkpoints/
+runs/
