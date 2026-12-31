@@ -1,10 +1,76 @@
 # ml-classification-benchmark
 ![Downloads](https://img.shields.io/github/downloads/F1yreD/ml-classification-benchmark/total)
 ![Visitors](https://visitor-badge.laobi.icu/badge?page_id=F1yreD.ml-classification-benchmark)
-### python practice 
-<img src="./thumb.jpeg" width="150"/>
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
+![Transformers](https://img.shields.io/badge/Transformers-FFD21E?logo=huggingface&logoColor=black)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
 
-## 目录
+<img src="./thumb.jpeg" width="110" align="right" alt="仓库封面"/>
+
+这里记录了我从 Python 基础到大语言模型的学习过程。前半部分用小练习熟悉语法、数据处理和传统机器学习，后半部分用 PyTorch 实现图像分类、文本生成和 BERT 微调。
+
+[学习路线](#学习路线) · [重点实验](#重点实验) · [快速开始](#快速开始) · [训练工具](#训练工具) · [文件索引](#文件索引)
+
+## 学习路线
+
+| 章节 | 主题 | 学习内容 |
+| --- | --- | --- |
+| 01–05 | Python 基础 | 数据结构、函数、面向对象、异常处理与模块 |
+| 06–08 | 文件与算法 | 文件操作、正则表达式、二叉树、排序、Matplotlib |
+| 09–10 | 数据分析 | NumPy 数组与轴、Pandas 数据表 |
+| 11–14 | 机器学习 | 特征工程、KNN、网格搜索、朴素贝叶斯、树模型、回归与聚类 |
+| 15–18 | PyTorch 基础 | 张量、Dataset、DataLoader、训练循环、BatchNorm 与 Dropout |
+| 19–22 | 神经网络与计算机视觉 | Wide & Deep、自定义层与损失函数、卷积、数据增强与迁移学习 |
+| 23–25 | 自然语言处理 | 词嵌入、序列填充、RNN、LSTM、子词编码与文本生成 |
+| 26 | 大语言模型 | BERT 参数高效微调、ChatGLM、GLM-4V、相对位置编码与 RoPE |
+
+## 重点实验
+
+| 任务 | 实验入口 | 观察重点 |
+| --- | --- | --- |
+| 新闻分类 | [朴素贝叶斯](13_bayes_tree_linear_regression/1-朴素贝叶斯实现新闻分类.ipynb) | 如何将新闻文本转换为分类器的输入特征 |
+| CIFAR-10 图像分类 | [VGG](21_vgg_cifar10/02_cifar10_vgg.ipynb) · [ResNet](22_resnet_inception_vgg/04_cifar10_resnet.ipynb) · [Inception](22_resnet_inception_vgg/05_cifar10_inceptionNet.ipynb) | 对照 [VGG11 结构图](21_vgg_cifar10/vgg11_structure.png) 和 [ResNet18 结构图](22_resnet_inception_vgg/resnet18_structure.png)，查看残差连接如何改变特征传递路径 |
+| IMDB 情感分类 | [LSTM](25_lstm_text_generation_subword/04_embedding_lstm.ipynb) · [子词编码](25_lstm_text_generation_subword/06_embedding_lstm_subword.ipynb) | 比较不同编码方式下的输入序列 |
+| 莎士比亚文本生成 | [RNN](24_rnn_text_generation/03_text_generation.ipynb) · [LSTM](25_lstm_text_generation_subword/05_text_generation_lstm.ipynb) | 调整采样温度，观察文本的重复程度和多样性 |
+| 注意力与位置编码 | [相对位置编码与 RoPE](26_llm_peft_glm_rope/相对位置编码与旋转位置编码.ipynb) | 追踪位置差如何影响查询向量和键向量的点积 |
+
+### BERT 微调需要更新多少参数？
+
+[第 26 章 PEFT 实验](26_llm_peft_glm_rope/PEFT（Parameter_Efficient_Fine_Tuning_讲解%29.ipynb) 使用 SST-2 做情感二分类。下表取自笔记本保存的输出，占比以各方案的模型总参数量为分母。K 表示千，M 表示百万。
+
+| 训练方案 | 可训练参数量 | 占比 |
+| --- | ---: | ---: |
+| 冻结 BERT，仅训练分类头 | 769 | <0.01% |
+| BitFit | 103.68K | 0.09% |
+| LoRA（rank=8，alpha=32） | 295.68K | 0.27% |
+| P-Tuning | 1.79M | 1.61% |
+| Adapter（adapter_size=64） | 2.38M | 2.13% |
+| Prefix Tuning | 14.78M | 11.89% |
+| P-Tuning v2 | 14.78M | 11.89% |
+| 全参数微调 | 109.48M | 100% |
+
+只训练分类头时，768 维的 BERT 表示映射到一个输出，需要 768 个权重和 1 个偏置。比较分类效果还需查看验证集指标。
+
+## 训练工具
+
+根目录的 [trainmodule.py](trainmodule.py) 提供以下组件。导入前请安装 TensorBoard，并确保 Python 模块搜索路径包含仓库根目录。
+
+| 组件 | 用途 |
+| --- | --- |
+| `Trainer` | 训练和评估多分类、二分类及回归模型，绘制训练曲线 |
+| `EarlyStopping` | 根据指标变化和耐心轮数判断是否提前停止 |
+| `ModelCheckpoint` | 按监控指标保存模型权重 |
+| `TensorBoardCallback` | 记录模型图、损失、准确率和学习率 |
+
+## 文件索引
+
+按章节展开查看脚本和笔记本。`_test` 目录包含对应章节的练习与实验变体。
+
+<details>
+<summary>01–05 · Python 基础</summary>
+
 - [01_basic](01_basic/)
   - [1-Hello_world.py](01_basic/1-Hello_world.py)
   - [2-变量.py](01_basic/2-变量.py)
@@ -80,9 +146,15 @@
   - [my_module.py](05_oop_advanced_exception_module/my_module.py)
   - [dir](05_oop_advanced_exception_module/dir/)
   - [my_package](05_oop_advanced_exception_module/my_package/)
-    - [__init__.py](05_oop_advanced_exception_module/my_package/__init__.py)
+    - [`__init__.py`](05_oop_advanced_exception_module/my_package/__init__.py)
     - [my_module1.py](05_oop_advanced_exception_module/my_package/my_module1.py)
     - [my_module2.py](05_oop_advanced_exception_module/my_package/my_module2.py)
+
+</details>
+
+<details>
+<summary>06–08 · 文件与算法</summary>
+
 - [06_file_copy_regex](06_file_copy_regex/)
   - [1-文件操作.py](06_file_copy_regex/1-文件操作.py)
   - [2-文件操作函数.py](06_file_copy_regex/2-文件操作函数.py)
@@ -120,6 +192,12 @@
   - [test1.py](08_regex_sorted_matplotlib_numpy_test/test1.py)
   - [test2.ipynb](08_regex_sorted_matplotlib_numpy_test/test2.ipynb)
   - [test3.ipynb](08_regex_sorted_matplotlib_numpy_test/test3.ipynb)
+
+</details>
+
+<details>
+<summary>09–10 · 数据分析</summary>
+
 - [09_numpy](09_numpy/)
   - [1-numpy.ipynb](09_numpy/1-numpy.ipynb)
   - [2-numpy-轴之后.ipynb](09_numpy/2-numpy-轴之后.ipynb)
@@ -132,6 +210,12 @@
 - [10_pandas_test](10_pandas_test/)
   - [test.ipynb](10_pandas_test/test.ipynb)
   - [test1.ipynb](10_pandas_test/test1.ipynb)
+
+</details>
+
+<details>
+<summary>11–14 · 机器学习</summary>
+
 - [11_sklearn_feature_engineering](11_sklearn_feature_engineering/)
   - [1-sklearn-case1.ipynb](11_sklearn_feature_engineering/1-sklearn-case1.ipynb)
   - [2-加载sklearn的各种自带数据集.ipynb](11_sklearn_feature_engineering/2-加载sklearn的各种自带数据集.ipynb)
@@ -160,10 +244,24 @@
   - [test1.ipynb](14_linear_logistic_cluster_test/test1.ipynb)
   - [test2.ipynb](14_linear_logistic_cluster_test/test2.ipynb)
   - [test3.ipynb](14_linear_logistic_cluster_test/test3.ipynb)
+
+</details>
+
+<details>
+<summary>15–18 · PyTorch 基础</summary>
+
 - [15_tensor_training](15_tensor_training/)
   - [1-张量操作与简单训练过程.ipynb](15_tensor_training/1-张量操作与简单训练过程.ipynb)
+  - [新建文件夹](15_tensor_training/新建文件夹/)
+    - [01-classification_model.ipynb](15_tensor_training/新建文件夹/01-classification_model.ipynb)
+    - [02_classification_model_more_control.ipynb](15_tensor_training/新建文件夹/02_classification_model_more_control.ipynb)
+    - [03_regression.ipynb](15_tensor_training/新建文件夹/03_regression.ipynb)
+    - [04_classification_model-dnn.ipynb](15_tensor_training/新建文件夹/04_classification_model-dnn.ipynb)
 - [16_dataset_dataloader](16_dataset_dataloader/)
   - [1-Dataset与DataLoader学习.ipynb](16_dataset_dataloader/1-Dataset与DataLoader学习.ipynb)
+  - [新建文件夹](16_dataset_dataloader/新建文件夹/)
+    - [01-classification_model.ipynb](16_dataset_dataloader/新建文件夹/01-classification_model.ipynb)
+    - [学习面向对象的call.ipynb](16_dataset_dataloader/新建文件夹/学习面向对象的call.ipynb)
 - [17_classification_regression_model](17_classification_regression_model/)
   - [01-classification_model.ipynb](17_classification_regression_model/01-classification_model.ipynb)
   - [02-classification_model_more_control.ipynb](17_classification_regression_model/02-classification_model_more_control.ipynb)
@@ -173,6 +271,12 @@
   - [05_classification_model_dnn_bn.ipynb](18_dnn_bn_selu_dropout/05_classification_model_dnn_bn.ipynb)
   - [06_classification_model-dnn_selu.ipynb](18_dnn_bn_selu_dropout/06_classification_model-dnn_selu.ipynb)
   - [07_classification_model-dnn_dropout.ipynb](18_dnn_bn_selu_dropout/07_classification_model-dnn_dropout.ipynb)
+
+</details>
+
+<details>
+<summary>19–22 · 神经网络与计算机视觉</summary>
+
 - [19_wide_deep_cnn](19_wide_deep_cnn/)
   - [08_regression-wide_deep.ipynb](19_wide_deep_cnn/08_regression-wide_deep.ipynb)
   - [09_regression-wide_deep_multi_input.ipynb](19_wide_deep_cnn/09_regression-wide_deep_multi_input.ipynb)
@@ -190,7 +294,7 @@
 - [20_cnn_augmentation_transfer_learning](20_cnn_augmentation_transfer_learning/)
   - [04_classification_model_separable_cnn.ipynb](20_cnn_augmentation_transfer_learning/04_classification_model_separable_cnn.ipynb)
   - [05_10_monkeys_model.ipynb](20_cnn_augmentation_transfer_learning/05_10_monkeys_model.ipynb)
-  - [05_10_monkeys_model_colab (1).ipynb](20_cnn_augmentation_transfer_learning/05_10_monkeys_model_colab%20(1).ipynb)
+  - [05_10_monkeys_model_colab (1).ipynb](20_cnn_augmentation_transfer_learning/05_10_monkeys_model_colab%20%281%29.ipynb)
   - [06_10_monkeys_model_2_resnet50_finetune.ipynb](20_cnn_augmentation_transfer_learning/06_10_monkeys_model_2_resnet50_finetune.ipynb)
   - [07_cifar10_model.ipynb](20_cnn_augmentation_transfer_learning/07_cifar10_model.ipynb)
   - [07_cifar10_model_colab.ipynb](20_cnn_augmentation_transfer_learning/07_cifar10_model_colab.ipynb)
@@ -209,6 +313,12 @@
   - [06_cifar10_vgg_init_w_b_colab.ipynb](22_resnet_inception_vgg/06_cifar10_vgg_init_w_b_colab.ipynb)
   - [07_cifar10_vgg_finetune_colab.ipynb](22_resnet_inception_vgg/07_cifar10_vgg_finetune_colab.ipynb)
   - [study_wb.ipynb](22_resnet_inception_vgg/study_wb.ipynb)
+
+</details>
+
+<details>
+<summary>23–25 · 自然语言处理</summary>
+
 - [23_embedding_rnn](23_embedding_rnn/)
   - [01_embedding_padding_pooling.ipynb](23_embedding_rnn/01_embedding_padding_pooling.ipynb)
   - [02_embedding_rnn.ipynb](23_embedding_rnn/02_embedding_rnn.ipynb)
@@ -219,8 +329,16 @@
   - [04_embedding_lstm.ipynb](25_lstm_text_generation_subword/04_embedding_lstm.ipynb)
   - [05_text_generation_lstm.ipynb](25_lstm_text_generation_subword/05_text_generation_lstm.ipynb)
   - [06_embedding_lstm_subword.ipynb](25_lstm_text_generation_subword/06_embedding_lstm_subword.ipynb)
+
+</details>
+
+<details>
+<summary>26 · 大语言模型</summary>
+
 - [26_llm_peft_glm_rope](26_llm_peft_glm_rope/)
   - [ChatGLM.ipynb](26_llm_peft_glm_rope/ChatGLM.ipynb)
-  - [PEFT（Parameter_Efficient_Fine_Tuning_讲解).ipynb](26_llm_peft_glm_rope/PEFT（Parameter_Efficient_Fine_Tuning_讲解).ipynb)
+  - [PEFT（Parameter_Efficient_Fine_Tuning_讲解).ipynb](26_llm_peft_glm_rope/PEFT（Parameter_Efficient_Fine_Tuning_讲解%29.ipynb)
   - [glm_4v_9b.ipynb](26_llm_peft_glm_rope/glm_4v_9b.ipynb)
   - [相对位置编码与旋转位置编码.ipynb](26_llm_peft_glm_rope/相对位置编码与旋转位置编码.ipynb)
+
+</details>

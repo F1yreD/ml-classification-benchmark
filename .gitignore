@@ -17,3 +17,5 @@ archive/
 .vscode/
 .ipynb_checkpoints/
 runs/
+/27_chatglm3_peft_deepseek_v3/output.tar.gz
+/27_chatglm3_peft_deepseek_v3/ChatGLM3/
