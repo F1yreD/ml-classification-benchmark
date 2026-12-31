@@ -23,3 +23,6 @@ runs/
 /28_glm4_lora_deepseek_v3/DISC-Law-SFT-Triplet-*.jsonl
 !/28_glm4_lora_deepseek_v3/DeepSeekV3/inference/requirements.txt
 !/28_glm4_lora_deepseek_v3/chatbot_html-master/**/*.png
+.env
+/29_deepseek_r1_rag_clip/.local-originals/
+!/29_deepseek_r1_rag_clip/inference/requirements.txt

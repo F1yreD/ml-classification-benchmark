@@ -27,6 +27,7 @@
 | 26 | 大语言模型 | BERT 参数高效微调、ChatGLM、GLM-4V、相对位置编码与 RoPE |
 | 27 | 大语言模型推理、微调与架构 | ChatGLM3 命令行推理、BERT 参数高效微调、DeepSeek-V3 的多头潜在注意力（MLA）与混合专家（MoE） |
 | 28 | GLM-4 聊天应用与 DeepSeek-V3 推理 | 法律问答数据预处理、GLM-4-9B 与 LoRA 模型的流式对话、DeepSeek-V3 推理 |
+| 29 | DeepSeek-R1 微调、RAG 与 CLIP | 使用 Unsloth 微调并评估 DeepSeek-R1 系列模型、检索增强生成、CLIP 图文匹配 |
 
 ## 重点实验
 
@@ -366,5 +367,21 @@
   - [DeepSeekV3/inference/DeepSeekV3_model.ipynb](28_glm4_lora_deepseek_v3/DeepSeekV3/inference/DeepSeekV3_model.ipynb)
   - [DeepSeekV3/inference/model.py](28_glm4_lora_deepseek_v3/DeepSeekV3/inference/model.py)
   - [DeepSeekV3/inference/generate.py](28_glm4_lora_deepseek_v3/DeepSeekV3/inference/generate.py)
+
+</details>
+
+<details>
+<summary>29 · DeepSeek-R1 微调、RAG 与 CLIP</summary>
+
+- [29_deepseek_r1_rag_clip](29_deepseek_r1_rag_clip/)
+  - [unsloth_finetune_deepseek_r1_with_medical_dataset_评估_王道_(2).ipynb](29_deepseek_r1_rag_clip/unsloth_finetune_deepseek_r1_with_medical_dataset_评估_王道_%282%29.ipynb)
+  - [rag/deepseek-rag.ipynb](29_deepseek_r1_rag_clip/rag/deepseek-rag.ipynb)
+  - [rag/deepseek_langchain.py](29_deepseek_r1_rag_clip/rag/deepseek_langchain.py)
+  - [rag/deepseek_langchain1.py](29_deepseek_r1_rag_clip/rag/deepseek_langchain1.py)
+  - [rag/backup/](29_deepseek_r1_rag_clip/rag/backup/)
+  - [使用clip.ipynb](29_deepseek_r1_rag_clip/使用clip.ipynb)
+  - [inference/DeepSeekV3_model.ipynb](29_deepseek_r1_rag_clip/inference/DeepSeekV3_model.ipynb)
+  - [inference/model.py](29_deepseek_r1_rag_clip/inference/model.py)
+  - [inference/generate.py](29_deepseek_r1_rag_clip/inference/generate.py)
 
 </details>
