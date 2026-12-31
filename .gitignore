@@ -19,3 +19,7 @@ archive/
 runs/
 /27_chatglm3_peft_deepseek_v3/output.tar.gz
 /27_chatglm3_peft_deepseek_v3/ChatGLM3/
+/28_glm4_lora_deepseek_v3/GLM-4/
+/28_glm4_lora_deepseek_v3/DISC-Law-SFT-Triplet-*.jsonl
+!/28_glm4_lora_deepseek_v3/DeepSeekV3/inference/requirements.txt
+!/28_glm4_lora_deepseek_v3/chatbot_html-master/**/*.png

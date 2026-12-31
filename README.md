@@ -26,6 +26,7 @@
 | 23–25 | 自然语言处理 | 词嵌入、序列填充、RNN、LSTM、子词编码与文本生成 |
 | 26 | 大语言模型 | BERT 参数高效微调、ChatGLM、GLM-4V、相对位置编码与 RoPE |
 | 27 | 大语言模型推理、微调与架构 | ChatGLM3 命令行推理、BERT 参数高效微调、DeepSeek-V3 的多头潜在注意力（MLA）与混合专家（MoE） |
+| 28 | GLM-4 聊天应用与 DeepSeek-V3 推理 | 法律问答数据预处理、GLM-4-9B 与 LoRA 模型的流式对话、DeepSeek-V3 推理 |
 
 ## 重点实验
 
@@ -351,5 +352,19 @@
   - [cli_demo (1).py](27_chatglm3_peft_deepseek_v3/cli_demo%20%281%29.py)
   - [PEFT（Parameter_Efficient_Fine_Tuning_讲解)-autodl (1).ipynb](27_chatglm3_peft_deepseek_v3/PEFT（Parameter_Efficient_Fine_Tuning_讲解%29-autodl%20%281%29.ipynb)
   - [DeepSeekV3_model.ipynb](27_chatglm3_peft_deepseek_v3/DeepSeekV3_model.ipynb)
+
+</details>
+
+<details>
+<summary>28 · GLM-4 聊天应用与 DeepSeek-V3 推理</summary>
+
+- [28_glm4_lora_deepseek_v3](28_glm4_lora_deepseek_v3/)
+  - [数据预处理.py](28_glm4_lora_deepseek_v3/数据预处理.py)
+  - [chat-robot-glm4-9b.py](28_glm4_lora_deepseek_v3/chat-robot-glm4-9b.py)
+  - [chat_robot_glm4_lora.py](28_glm4_lora_deepseek_v3/chat_robot_glm4_lora.py)
+  - [chatbot_html-master/index.html](28_glm4_lora_deepseek_v3/chatbot_html-master/index.html)
+  - [DeepSeekV3/inference/DeepSeekV3_model.ipynb](28_glm4_lora_deepseek_v3/DeepSeekV3/inference/DeepSeekV3_model.ipynb)
+  - [DeepSeekV3/inference/model.py](28_glm4_lora_deepseek_v3/DeepSeekV3/inference/model.py)
+  - [DeepSeekV3/inference/generate.py](28_glm4_lora_deepseek_v3/DeepSeekV3/inference/generate.py)
 
 </details>
