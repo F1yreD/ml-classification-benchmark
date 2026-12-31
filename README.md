@@ -25,6 +25,7 @@
 | 19–22 | 神经网络与计算机视觉 | Wide & Deep、自定义层与损失函数、卷积、数据增强与迁移学习 |
 | 23–25 | 自然语言处理 | 词嵌入、序列填充、RNN、LSTM、子词编码与文本生成 |
 | 26 | 大语言模型 | BERT 参数高效微调、ChatGLM、GLM-4V、相对位置编码与 RoPE |
+| 27 | 大语言模型推理、微调与架构 | ChatGLM3 命令行推理、BERT 参数高效微调、DeepSeek-V3 的多头潜在注意力（MLA）与混合专家（MoE） |
 
 ## 重点实验
 
@@ -340,5 +341,15 @@
   - [PEFT（Parameter_Efficient_Fine_Tuning_讲解).ipynb](26_llm_peft_glm_rope/PEFT（Parameter_Efficient_Fine_Tuning_讲解%29.ipynb)
   - [glm_4v_9b.ipynb](26_llm_peft_glm_rope/glm_4v_9b.ipynb)
   - [相对位置编码与旋转位置编码.ipynb](26_llm_peft_glm_rope/相对位置编码与旋转位置编码.ipynb)
+
+</details>
+
+<details>
+<summary>27 · 大语言模型推理、微调与架构</summary>
+
+- [27_chatglm3_peft_deepseek_v3](27_chatglm3_peft_deepseek_v3/)
+  - [cli_demo (1).py](27_chatglm3_peft_deepseek_v3/cli_demo%20%281%29.py)
+  - [PEFT（Parameter_Efficient_Fine_Tuning_讲解)-autodl (1).ipynb](27_chatglm3_peft_deepseek_v3/PEFT（Parameter_Efficient_Fine_Tuning_讲解%29-autodl%20%281%29.ipynb)
+  - [DeepSeekV3_model.ipynb](27_chatglm3_peft_deepseek_v3/DeepSeekV3_model.ipynb)
 
 </details>
